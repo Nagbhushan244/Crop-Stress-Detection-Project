@@ -1,0 +1,195 @@
+# Jowar (Sorghum) Stress Detection Thresholds
+# Optimized for Sentinel-2 L2A BOA reflectance data
+# Region: Tumkur/Chikkaballapura, Karnataka, India
+
+crop_name: "Jowar (Sorghum)"
+region: "Tumkur/Chikkaballapura"
+growth_season: "Kharif (June-October)"
+coordinates:
+  latitude: 13.45
+  longitude: 77.42
+  bbox: [[77.35, 13.40], [77.50, 13.40], [77.50, 13.55], [77.35, 13.55]]
+
+# MGRS Tiles covering Tumkur/Chikkaballapura jowar belts
+mgrs_tiles:
+  - T43QDM
+  - T43QDN
+  - T43QEM
+
+# Sentinel-2 Bands for Jowar Analysis
+bands:
+  B03_green:
+    name: "Green"
+    wavelength_nm: 560
+    use: "GNDVI calculation"
+  B04_red:
+    name: "Red"
+    wavelength_nm: 665
+    use: "NDVI, RGB composite"
+  B05_rededge:
+    name: "Vegetation Red Edge"
+    wavelength_nm: 705
+    use: "NDRE - early stress detection"
+  B06_rededge:
+    name: "Vegetation Red Edge"
+    wavelength_nm: 740
+    use: "NDRE - sensitive to chlorophyll"
+  B08_nir:
+    name: "Near Infrared"
+    wavelength_nm: 842
+    use: "Vegetation vigor, NDVI"
+
+# Index Thresholds for Jowar Health Classification
+# NOTE: Jowar is more drought-tolerant than ragi, so thresholds are slightly lower
+ndvi_thresholds:
+  healthy:
+    min: 0.55
+    description: "Good vegetation vigor, adequate moisture and nutrients"
+  stressed:
+    min: 0.25
+    max: 0.55
+    description: "Moderate stress - early drought or nutrient deficiency"
+  severe_stress:
+    max: 0.25
+    description: "Critical stress - severe drought or nutrient loss"
+
+ndre_thresholds:
+  healthy:
+    min: 0.38
+    description: "High chlorophyll content, optimal N status"
+  stressed:
+    min: 0.18
+    max: 0.38
+    description: "Chlorophyll loss detected - nutrient stress likely"
+  severe_stress:
+    max: 0.18
+    description: "Critical chlorophyll deficiency - N starvation"
+
+gndvi_thresholds:
+  healthy:
+    min: 0.48
+    description: "Good green leaf area, active photosynthesis"
+  stressed:
+    min: 0.22
+    max: 0.48
+    description: "Reduced green vegetation - heat or water stress"
+  severe_stress:
+    max: 0.22
+    description: "Severe leaf senescence - terminal stress"
+
+# Jowar-specific Stress Types
+stress_types:
+  drought:
+    indicators:
+      - "NDVI < 0.35 during peak growth"
+      - "GNDVI drop of >0.12 over 7-14 days"
+      - "NDRE < 0.30 with low rainfall"
+    critical_period: "Boot stage to anthesis (Aug-Sep)"
+    yield_impact: ">15% yield loss if sustained at heading"
+    management: "Supplemental irrigation, mulching"
+    
+  heat_stress:
+    indicators:
+      - "Rapid NDVI decline during booting/anthesis"
+      - "NDRE remains moderate but GNDVI drops"
+      - "Associated with LST >38°C"
+    critical_period: "Boot to grain filling (Aug-Sep)"
+    yield_impact: "Pollen sterility, >25% yield loss"
+    management: "Ensure adequate soil moisture, timely irrigation"
+    
+  nutrient_deficiency:
+    indicators:
+      - "Low NDRE (<0.22) throughout season"
+      - "NDVI 0.30-0.45 (stunted but some vigor)"
+      - "Chlorotic symptoms on older leaves"
+    yield_impact: ">20% yield loss"
+    management: "Split N application, foliar urea spray"
+    
+  excessive_moisture:
+    indicators:
+      - "Very high NDVI (>0.75) early season"
+      - "Reduced grain development despite high vigor"
+      - "Lodging risk"
+    critical_period: "Boot to heading"
+    yield_impact: "Grain quality loss, lodging"
+    management: "Ensure proper drainage"
+
+# Jowar Management Calendar
+management_calendar:
+  sowing:
+    period: "June 15 - July 15"
+    rainfall_requirement: "2-3 mm"
+  boot_stage:
+    period: "Aug 1-15"
+    critical_observation: "Check for panicle emergence, pest pressure"
+  anthesis:
+    period: "Aug 20 - Sep 5"
+    critical_observation: "Peak sensitivity to moisture and heat stress"
+  grain_filling:
+    period: "Sep 10 - Oct 10"
+    critical_observation: "Monitor for grain development, pest management"
+  harvest:
+    period: "Oct 20 - Nov 15"
+    critical_observation: "Check moisture content for storage"
+
+# Disease/Pest Risk with Index Patterns
+pest_risk:
+  shoot_fly:
+    ndvi_pattern: "Patchy low values early season"
+    critical_period: "June-July seedling stage"
+    ndvi_indicator: "Dead heart symptoms cause localized NDVI <0.2"
+  
+  midge:
+    ndvi_pattern: "Normal to high NDVI but poor grain fill"
+    critical_period: "Aug-Sep flowering stage"
+    ndvi_indicator: "NDVI high but biomass conversion poor - check visually"
+  
+  stem_borer:
+    ndvi_pattern: "Sudden drops in GNDVI during grain fill"
+    critical_period: "Sep grain filling"
+    ndvi_indicator: "GNDVI drop by >0.1 within 7-10 days"
+
+# Default Thresholds for Index-based Classification
+# These get formatted as 'index_thresholds' for the stress classifier
+index_thresholds:
+  NDVI:
+    severe: 0.25
+    mild: 0.55
+  NDRE:
+    severe: 0.18
+    mild: 0.38
+  GNDVI:
+    severe: 0.22
+    mild: 0.48
+
+# Fertilizer/Irrigation Recommendations
+recommendations:
+  low_ndvi:
+    possible_causes:
+      - "Moisture stress"
+      - "Nutrient deficiency (especially N)"
+      - "Early pest damage"
+    suggested_action: "Check soil moisture, apply irrigation if dry. Conduct leaf color chart (LCC) for N status check."
+  
+  low_ndre:
+    possible_causes:
+      - "Nitrogen deficiency"
+      - "Disease pressure"
+    suggested_action: "Apply 50-75 kg N/ha split application. Check for fungal diseases."
+  
+  declining_gndvi:
+    possible_causes:
+      - "Heat stress"
+      - "Senescence (normal at maturity)"
+      - "Water stress"
+    suggested_action: "Ensure adequate soil moisture during boot-anthesis. Check soil temperature."
+
+# Typical NDVI progression for Jowar (normal conditions)
+ndvi_progression:
+  sowing_to_5_leaf: 0.15-0.25
+  5_leaf_to_boot: 0.35-0.50
+  boot_stage: 0.50-0.65
+  anthesis: 0.55-0.70
+  grain_fill_early: 0.55-0.65
+  grain_fill_late: 0.45-0.55
+  maturity: 0.30-0.45

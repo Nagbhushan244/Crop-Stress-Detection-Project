@@ -1,0 +1,50 @@
+================================================================================
+                    CROP STRESS DETECTION ANALYSIS REPORT
+================================================================================
+
+ANALYSIS DETAILS
+--------------------------------------------------------------------------------
+Crop:              RAGI
+Location:          Tumkur/Karnataka (13.3N, 77.1E)
+Analysis Period:   2025-06-15 to 2025-10-31
+Report Generated:  2026-02-06 18:26:43
+
+SATELLITE DATA
+--------------------------------------------------------------------------------
+Scenes Found:      0
+Data Source:       Sentinel-2 Level-2A (10m resolution)
+Spectral Bands:    B03(Green), B04(Red), B05(Red Edge), B08(NIR)
+
+SPECTRAL INDICES ANALYSIS
+--------------------------------------------------------------------------------
+NDVI (Vegetation Vigor):
+  Range: [-0.088, 0.941]
+  Mean:  0.641
+  Status: HEALTHY
+
+NDRE (Nutrient Status via Red Edge):
+  Range: [-0.288, 0.757]
+  Mean:  0.344
+  Status: DEFICIENCY
+
+GNDVI (Green Leaf Area):
+  Range: [-0.196, 0.759]
+  Mean:  0.403
+  Status: GOOD
+
+STRESS CLASSIFICATION
+--------------------------------------------------------------------------------
+Healthy Pixels:     8264 ( 82.6%)
+Stressed Pixels:    1342 ( 13.4%)
+Severe Pixels:       394 (  3.9%)
+
+RECOMMENDATIONS
+--------------------------------------------------------------------------------
+Overall crop health is GOOD
+  - Continue regular monitoring schedule
+  - Maintain current irrigation practices
+  - Next analysis: In 1 week
+
+================================================================================
+End of Report
+================================================================================

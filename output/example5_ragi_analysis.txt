@@ -1,0 +1,56 @@
+======================================================================
+RAGI (FINGER MILLET) STRESS DETECTION REPORT
+======================================================================
+
+Region: Tumkur/Karnataka
+Season: Kharif (June-October)
+Coordinates: 13.3°N, 77.1°E
+MGRS Tiles: T43QDL, T43QDM
+
+AVAILABLE SENTINEL-2 SCENES:
+----------------------------------------------------------------------
+1. S2B_MSIL2A_20250716T100559_N0511_R022_T33VXH_20250716T124455.SAFE
+   Date: 2025-07-16
+
+2. S2C_MSIL2A_20250717T073251_N0511_R106_T37KDR_20250717T120913.SAFE
+   Date: 2025-07-17
+
+3. S2B_MSIL2A_20250716T082609_N0511_R021_T34KBB_20250716T122338.SAFE
+   Date: 2025-07-16
+
+STRESS CLASSIFICATION RESULTS:
+----------------------------------------------------------------------
+
+NDVI Analysis:
+  Healthy Pixels:   32,308
+  Stressed Pixels:  156,098
+  Severe Pixels:    69,273
+  Severity Score:   26.4/100
+
+NDRE Analysis:
+  Healthy Pixels:   26,078
+  Stressed Pixels:  85,002
+  Severe Pixels:    105,447
+  Severity Score:   40.2/100
+
+GNDVI Analysis:
+  Healthy Pixels:   26,741
+  Stressed Pixels:  117,912
+  Severe Pixels:    100,019
+  Severity Score:   38.2/100
+
+CRITICAL THRESHOLDS FOR RAGI:
+----------------------------------------------------------------------
+Index | Healthy | Stressed | Severe | Application
+----------------------------------------------------------------------
+NDVI  | >0.60   | 0.3-0.6  | <0.3   | Overall vigor
+NDRE  | >0.40   | 0.2-0.4  | <0.2   | Nutrient/chlorophyll
+GNDVI | >0.50   | 0.25-0.5 | <0.25  | Green leaf area
+
+NEXT STEPS:
+----------------------------------------------------------------------
+1. Download selected Sentinel-2 scene from Example 3
+2. Process with Example 4 (complete pipeline)
+3. Compare actual indices with thresholds in this report
+4. Implement field actions based on stress diagnosis
+5. Re-monitor every 5-7 days during critical periods

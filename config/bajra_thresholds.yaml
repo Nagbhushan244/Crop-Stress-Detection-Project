@@ -1,0 +1,209 @@
+# Bajra (Pearl Millet) Stress Detection Thresholds
+# Optimized for Sentinel-2 L2A BOA reflectance data
+# Region: Semi-arid Karnataka/Tamil Nadu, India
+
+crop_name: "Bajra (Pearl Millet)"
+region: "Semi-arid Karnataka/Tamil Nadu"
+growth_season: "Kharif (June-September)"
+coordinates:
+  latitude: 14.2
+  longitude: 78.5
+  bbox: [[78.0, 13.8], [79.0, 13.8], [79.0, 14.6], [78.0, 14.6]]
+
+# MGRS Tiles covering semi-arid bajra belts in Karnataka/Tamil Nadu
+mgrs_tiles:
+  - T43QEM
+  - T43QFM
+  - T43QDN
+  - T44QLA
+
+# Sentinel-2 Bands for Bajra Analysis
+bands:
+  B03_green:
+    name: "Green"
+    wavelength_nm: 560
+    use: "GNDVI calculation"
+  B04_red:
+    name: "Red"
+    wavelength_nm: 665
+    use: "NDVI, RGB composite"
+  B05_rededge:
+    name: "Vegetation Red Edge"
+    wavelength_nm: 705
+    use: "NDRE - early stress detection"
+  B06_rededge:
+    name: "Vegetation Red Edge"
+    wavelength_nm: 740
+    use: "NDRE - sensitive to chlorophyll"
+  B08_nir:
+    name: "Near Infrared"
+    wavelength_nm: 842
+    use: "Vegetation vigor, NDVI"
+
+# Index Thresholds for Bajra Health Classification
+# NOTE: Bajra is exceptionally drought-tolerant (most tolerant of the three), thresholds are lowest
+ndvi_thresholds:
+  healthy:
+    min: 0.50
+    description: "Good vegetation vigor despite semi-arid conditions"
+  stressed:
+    min: 0.20
+    max: 0.50
+    description: "Moderate stress - early drought or nutrient deficiency"
+  severe_stress:
+    max: 0.20
+    description: "Critical stress - severe drought or nutrient loss"
+
+ndre_thresholds:
+  healthy:
+    min: 0.35
+    description: "High chlorophyll content, optimal N status"
+  stressed:
+    min: 0.15
+    max: 0.35
+    description: "Chlorophyll loss detected - nutrient stress likely"
+  severe_stress:
+    max: 0.15
+    description: "Critical chlorophyll deficiency - N starvation"
+
+gndvi_thresholds:
+  healthy:
+    min: 0.45
+    description: "Good green leaf area, active photosynthesis"
+  stressed:
+    min: 0.20
+    max: 0.45
+    description: "Reduced green vegetation - heat or water stress"
+  severe_stress:
+    max: 0.20
+    description: "Severe leaf senescence - terminal stress"
+
+# Bajra-specific Stress Types
+stress_types:
+  drought:
+    indicators:
+      - "NDVI < 0.30 during peak growth"
+      - "GNDVI drop of >0.10 over 7-14 days"
+      - "NDRE < 0.25 with low rainfall"
+    critical_period: "Boot stage to anthesis (Jul-Aug)"
+    yield_impact: ">10% yield loss if sustained (bajra is highly drought-tolerant)"
+    management: "Supplemental irrigation only in critical periods, mainly rainfed"
+    
+  heat_stress:
+    indicators:
+      - "Rapid NDVI decline during booting/anthesis"
+      - "NDRE remains moderate but GNDVI drops"
+      - "Associated with LST >40°C"
+    critical_period: "Boot to grain filling (Jul-Aug)"
+    yield_impact: "Pollen sterility, >15% yield loss"
+    management: "Ensure adequate soil moisture during boot-anthesis"
+    
+  nutrient_deficiency:
+    indicators:
+      - "Low NDRE (<0.20) throughout season"
+      - "NDVI 0.25-0.40 (stunted appearance)"
+      - "Uniform leaf yellowing pattern"
+    yield_impact: ">15% yield loss"
+    management: "Split N application at boot stage"
+    
+  waterlogging:
+    indicators:
+      - "Bajra is susceptible to waterlogging despite drought-tolerance"
+      - "Poor root development in standing water"
+      - "Sudden NDVI drop after excessive rain"
+    critical_period: "Seedling to boot stage"
+    yield_impact: "Severe, >30% yield loss"
+    management: "Ensure proper drainage, raise bed preparation"
+
+# Bajra Management Calendar (Short Duration)
+management_calendar:
+  sowing:
+    period: "June 1 - July 15"
+    rainfall_requirement: "1-2 mm (minimal)"
+    special_note: "Bajra can be sown dry and germinates with first rain"
+  germination:
+    period: "Early July"
+    critical_observation: "Check soil moisture for seed germination"
+  boot_stage:
+    period: "Jul 25 - Aug 10"
+    critical_observation: "Peak water requirement period"
+  anthesis:
+    period: "Aug 15 - Aug 30"
+    critical_observation: "Most critical stage for heat stress monitoring"
+  grain_filling:
+    period: "Sep 1 - Sep 15"
+    critical_observation: "Monitor for grain development, stable weather needed"
+  harvest:
+    period: "Sep 20 - Oct 10"
+    critical_observation: "Short duration: 70-90 days to harvest"
+
+# Disease/Pest Risk with Index Patterns
+pest_risk:
+  shoot_fly:
+    ndvi_pattern: "Patchy low values early season"
+    critical_period: "June-July seedling stage"
+    ndvi_indicator: "Dead heart symptoms cause localized NDVI <0.15"
+  
+  armyworm:
+    ndvi_pattern: "Rapid NDVI decline in affected patches"
+    critical_period: "Jul-Aug vegetative stage"
+    ndvi_indicator: "GNDVI drop by >0.15 within 3-5 days in affected areas"
+  
+  smut_disease:
+    ndvi_pattern: "Normal NDVI but poor grain formation"
+    critical_period: "Aug-Sep flowering stage"
+    ndvi_indicator: "NDVI high but panicle development poor - fungal infection"
+
+# Default Thresholds for Index-based Classification
+# These get formatted as 'index_thresholds' for the stress classifier
+index_thresholds:
+  NDVI:
+    severe: 0.20
+    mild: 0.50
+  NDRE:
+    severe: 0.15
+    mild: 0.35
+  GNDVI:
+    severe: 0.20
+    mild: 0.45
+
+# Fertilizer/Irrigation Recommendations
+recommendations:
+  low_ndvi:
+    possible_causes:
+      - "Moisture stress (though bajra is tolerant)"
+      - "Nutrient deficiency (especially N and P)"
+      - "Pest damage or disease"
+    suggested_action: "For rainfed bajra: monitor rainfall. If rainfall <40mm/month, consider supplemental irrigation at boot stage only."
+  
+  low_ndre:
+    possible_causes:
+      - "Nitrogen deficiency"
+      - "Disease pressure or pest damage"
+    suggested_action: "Apply 30-40 kg N/ha at boot stage. Check for fungal diseases (smut)."
+  
+  declining_gndvi:
+    possible_causes:
+      - "Heat stress"
+      - "Senescence (normal at maturity)"
+      - "Waterlogging before senescence"
+    suggested_action: "Ensure soil has adequate moisture without waterlogging. Improve drainage if needed."
+
+# Typical NDVI progression for Bajra (normal conditions - short duration)
+ndvi_progression:
+  sowing_to_5_leaf: 0.10-0.20
+  5_leaf_to_boot: 0.30-0.45
+  boot_stage: 0.45-0.60
+  anthesis: 0.50-0.65
+  grain_fill: 0.45-0.60
+  maturity: 0.25-0.40
+
+# Bajra-specific Notes
+special_notes:
+  drought_tolerance: "Bajra is the most drought-tolerant cereal, evolved for semi-arid rainfed agriculture"
+  water_efficiency: "Uses only 40-45% water compared to rice for same yield"
+  growing_region: "Primarily rainfed crop in semi-arid regions of Karnataka, Tamil Nadu, Rajasthan"
+  soil_requirement: "Prefers well-drained sandy and loamy soils"
+  yield_range: "1.0-1.5 t/ha in rainfed, 2.0-2.5 t/ha with supplemental irrigation"
+  market_use: "Human consumption (flour, porridge), animal feed, biofuel feedstock"
+  climate_benefit: "Highly resilient to climate variability and extreme temperatures"

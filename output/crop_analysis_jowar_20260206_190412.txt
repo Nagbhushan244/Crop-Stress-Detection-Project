@@ -1,0 +1,50 @@
+================================================================================
+                    CROP STRESS DETECTION ANALYSIS REPORT
+================================================================================
+
+ANALYSIS DETAILS
+--------------------------------------------------------------------------------
+Crop:              JOWAR
+Location:          Tumkur/Chikkaballapura (13.45N, 77.42E)
+Analysis Period:   2025-06-15 to 2025-09-15
+Report Generated:  2026-02-06 19:04:12
+
+SATELLITE DATA
+--------------------------------------------------------------------------------
+Scenes Found:      0
+Data Source:       Sentinel-2 Level-2A (10m resolution)
+Spectral Bands:    B03(Green), B04(Red), B05(Red Edge), B08(NIR)
+
+SPECTRAL INDICES ANALYSIS
+--------------------------------------------------------------------------------
+NDVI (Vegetation Vigor):
+  Range: [-0.082, 0.940]
+  Mean:  0.642
+  Status: HEALTHY
+
+NDRE (Nutrient Status via Red Edge):
+  Range: [-0.310, 0.762]
+  Mean:  0.347
+  Status: DEFICIENCY
+
+GNDVI (Green Leaf Area):
+  Range: [-0.211, 0.756]
+  Mean:  0.403
+  Status: GOOD
+
+STRESS CLASSIFICATION
+--------------------------------------------------------------------------------
+Healthy Pixels:     8291 ( 82.9%)
+Stressed Pixels:    1319 ( 13.2%)
+Severe Pixels:       390 (  3.9%)
+
+RECOMMENDATIONS
+--------------------------------------------------------------------------------
+Overall crop health is GOOD
+  - Continue regular monitoring schedule
+  - Maintain current irrigation practices
+  - Next analysis: In 1 week
+
+================================================================================
+End of Report
+================================================================================

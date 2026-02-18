@@ -1,0 +1,47 @@
+# Core Scientific Computing
+numpy==1.24.3
+pandas==2.0.3
+scipy==1.11.1
+scikit-learn==1.3.0
+
+# Geospatial & Remote Sensing
+rasterio==1.3.7
+geopandas==0.13.2
+shapely==2.0.1
+pyproj==3.6.0
+sentinelsat==1.2.1
+ee==0.2  # Google Earth Engine
+
+# Image Processing
+opencv-python==4.8.0.74
+scikit-image==0.21.0
+Pillow==10.0.0
+
+# Visualization
+matplotlib==3.7.2
+seaborn==0.12.2
+plotly==5.16.1
+folium==0.14.0
+
+# Data Download & Processing
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+tqdm==4.66.1
+
+# Geospatial Utilities
+gdal==3.7.1
+
+# ML & Deep Learning (Optional - for advanced features)
+tensorflow==2.13.0
+tensorflow-hub==0.14.0
+
+# Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+Pillow-SIMD==9.5.0.post1
+
+# Jupyter
+jupyter==1.0.0
+jupyterlab==4.0.4
+ipywidgets==8.1.0

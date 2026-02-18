@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+
+# Environment Variables (Credentials)
+.env
+
+# Data & Output (Optional - keep if you want to track these, remove if files are large)
+# data/raw/
+# output/
+
+# OS
+.DS_Store
+Thumbs.db

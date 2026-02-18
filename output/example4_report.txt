@@ -1,0 +1,54 @@
+======================================================================
+CROP STRESS DETECTION ANALYSIS REPORT
+======================================================================
+
+
+NDVI Analysis:
+--------------------------------------------------
+  Min Value:           0.0694
+  Max Value:           0.6205
+  Mean Value:          0.2749
+  Std Deviation:       0.1019
+  Median:              0.2619
+  Q25/Q75:             0.1876 / 0.3477
+  Total Pixels:        262144
+  No Data Pixels:      0
+
+  Stress Classification:
+    Severe    : 162134 pixels (61.85%)
+    Mild      :  94896 pixels (36.20%)
+    Healthy   :   5114 pixels ( 1.95%)
+
+NDRE Analysis:
+--------------------------------------------------
+  Min Value:           0.1563
+  Max Value:           0.3544
+  Mean Value:          0.2434
+  Std Deviation:       0.0204
+  Median:              0.2429
+  Q25/Q75:             0.2295 / 0.2567
+  Total Pixels:        262144
+  No Data Pixels:      0
+
+  Stress Classification:
+    Severe    :      0 pixels ( 0.00%)
+    Mild      : 262142 pixels (100.00%)
+    Healthy   :      2 pixels ( 0.00%)
+
+GNDVI Analysis:
+--------------------------------------------------
+  Min Value:           0.2436
+  Max Value:           0.6746
+  Mean Value:          0.4286
+  Std Deviation:       0.0737
+  Median:              0.4214
+  Q25/Q75:             0.3683 / 0.4825
+  Total Pixels:        262144
+  No Data Pixels:      0
+
+  Stress Classification:
+    Severe    :      0 pixels ( 0.00%)
+    Mild      : 163203 pixels (62.26%)
+    Healthy   :  98941 pixels (37.74%)
+
+======================================================================

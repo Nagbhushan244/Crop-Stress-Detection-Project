@@ -1,0 +1,186 @@
+# Ragi (Finger Millet) Stress Detection Thresholds
+# Optimized for Sentinel-2 L2A BOA reflectance data
+# Region: Tumkur, Karnataka, India
+
+crop_name: "Ragi (Finger Millet)"
+region: "Tumkur/Karnataka"
+growth_season: "Kharif (June-October)"
+coordinates:
+  latitude: 13.3
+  longitude: 77.1
+  bbox: [[77.05, 13.28], [77.15, 13.28], [77.15, 13.38], [77.05, 13.38]]
+
+# MGRS Tiles covering Tumkur ragi belts
+mgrs_tiles:
+  - T43QDL
+  - T43QDM
+
+# Sentinel-2 Bands for Ragi Analysis
+bands:
+  B03_green:
+    name: "Green"
+    wavelength_nm: 560
+    use: "GNDVI calculation"
+  B04_red:
+    name: "Red"
+    wavelength_nm: 665
+    use: "NDVI, RGB composite"
+  B05_rededge:
+    name: "Vegetation Red Edge"
+    wavelength_nm: 705
+    use: "NDRE - early stress detection"
+  B06_rededge:
+    name: "Vegetation Red Edge"
+    wavelength_nm: 740
+    use: "NDRE - sensitive to chlorophyll"
+  B08_nir:
+    name: "Near Infrared"
+    wavelength_nm: 842
+    use: "Vegetation vigor, NDVI"
+
+# Index Thresholds for Ragi Health Classification
+ndvi_thresholds:
+  healthy:
+    min: 0.60
+    description: "Good vegetation vigor, adequate moisture and nutrients"
+  stressed:
+    min: 0.30
+    max: 0.60
+    description: "Moderate stress - early drought or nutrient deficiency"
+  severe_stress:
+    max: 0.30
+    description: "Critical stress - terminal drought or severe nutrient loss"
+
+ndre_thresholds:
+  healthy:
+    min: 0.40
+    description: "High chlorophyll content, optimal N status"
+  stressed:
+    min: 0.20
+    max: 0.40
+    description: "Chlorophyll loss detected - nutrient stress likely"
+  severe_stress:
+    max: 0.20
+    description: "Critical chlorophyll deficiency - N starvation"
+
+gndvi_thresholds:
+  healthy:
+    min: 0.50
+    description: "Good green leaf area, active photosynthesis"
+  stressed:
+    min: 0.25
+    max: 0.50
+    description: "Reduced green vegetation - heat or water stress"
+  severe_stress:
+    max: 0.25
+    description: "Severe leaf senescence - terminal stress"
+
+# Ragi-specific Stress Types
+stress_types:
+  drought:
+    indicators:
+      - "NDVI < 0.40 during peak growth"
+      - "GNDVI drop of >0.15 over 7-14 days"
+      - "NDRE < 0.35 with low rainfall"
+    critical_period: "Panicle initiation to anthesis (Aug-Sep)"
+    yield_impact: ">20% yield loss if sustained at heading"
+    
+  heat_stress:
+    indicators:
+      - "Rapid NDVI decline during booting/anthesis"
+      - "NDRE remains moderate but GNDVI drops"
+      - "Associated with LST >35°C"
+    critical_period: "Booting to grain filling (Aug-Sep)"
+    yield_impact: "Pollen sterility, >30% yield loss"
+    
+  nutrient_deficiency:
+    indicators:
+      - "Low NDRE (<0.25) throughout season"
+      - "NDVI 0.35-0.50 (stunted but some vigor)"
+      - "Uniform leaf yellowing pattern"
+    critical_period: "Tillering to panicle initiation"
+    deficiency_type: "N deficiency most common in Tumkur"
+    
+  biotic_stress:
+    indicators:
+      - "Patchy NDVI reduction (not uniform)"
+      - "Small regions NDVI <0.20 surrounded by 0.40-0.60"
+      - "Spectral pattern suggests disease/pest"
+    critical_period: "Any growth stage"
+    common_diseases: "Blast, leaf spot, shootfly in Karnataka"
+
+# Processing Parameters
+processing:
+  cloud_cover_max: 15  # Strict threshold for Tumkur monsoon
+  water_mask: true
+  cloud_mask: true
+  snow_mask: false  # Not applicable to Tumkur
+  
+  # Temporal analysis
+  observation_interval_days: 5
+  minimum_scenes_for_trend: 3
+  
+  # Spatial resolution
+  resolution_m: 10  # 10m from S2 L2A
+  
+  # Vegetation indices
+  compute_indices:
+    - NDVI
+    - NDRE
+    - GNDVI
+    
+# Recommendations
+recommendations:
+  monitoring_frequency: "Every 5-7 days during kharif season"
+  early_warning_threshold: "Any stress indicator crossing 'stressed' threshold"
+  action_triggers:
+    - "NDVI < 0.35 in Aug-Sep → Check soil moisture, plan irrigation"
+    - "NDRE < 0.25 → Apply foliar N spray or urea split timely"
+    - "Patchy NDVI drop → Investigate for disease/pest, apply fungicide if needed"
+    - "Sustained low GNDVI → Plan harvest timing, assess yield impact"
+
+# Expected Values for Healthy Ragi
+healthy_ragi_benchmarks:
+  early_growth_stage_1:
+    period: "June (0-30 DAS)"
+    ndvi: "0.30-0.45"
+    ndre: "0.20-0.35"
+    gndvi: "0.25-0.40"
+    
+  tillering_stage2:
+    period: "July (30-60 DAS)"
+    ndvi: "0.50-0.65"
+    ndre: "0.35-0.50"
+    gndvi: "0.45-0.60"
+    
+  panicle_initiation_stage3:
+    period: "August (60-85 DAS)"
+    ndvi: "0.55-0.70"
+    ndre: "0.40-0.55"
+    gndvi: "0.50-0.65"
+    
+  anthesis_stage4:
+    period: "September (85-105 DAS)"
+    ndvi: "0.50-0.65"  # Can start declining if stress
+    ndre: "0.35-0.50"
+    gndvi: "0.45-0.60"
+    
+  grain_filling_stage5:
+    period: "October (105-130 DAS)"
+    ndvi: "0.40-0.60"
+    ndre: "0.30-0.45"
+    gndvi: "0.35-0.55"
+
+# Data Sources
+data_sources:
+  sentinel2_cdse: "Copernicus Data Space Ecosystem"
+  access_method: "OAuth2"
+  product_type: "S2MSI2A"  # Level-2A Bottom of Atmosphere
+  
+# Performance Metrics
+performance:
+  detection_lead_time_days: "10-14"  # NDRE detects stress 10-14 days early
+  spatial_resolution: "10 meters"
+  temporal_frequency: "5 days (Sentinel-2 revisit)"
+  accuracy_ndvi: ">85% for drought detection"
+  accuracy_ndre: ">90% for nutrient stress detection"
